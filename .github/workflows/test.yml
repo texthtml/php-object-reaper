@@ -64,7 +64,7 @@ jobs:
 
     env:
       # renovate: datasource=docker depName=php
-      PHP_VERSION: '8.5'
+      PHP_VERSION: '8.6'
 
     steps:
       - uses: actions/checkout@v7
