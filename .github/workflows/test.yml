@@ -62,13 +62,17 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
 
+    env:
+      # renovate: datasource=docker depName=php
+      PHP_VERSION: '8.5'
+
     steps:
       - uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.5'
+          php-version: ${{ env.PHP_VERSION }}
           coverage: xdebug
           ini-values:  zend.assertions=1,  assert.exception=1
 
@@ -77,9 +81,9 @@ jobs:
         uses: actions/cache@v6
         with:
           path: vendor
-          key: ${{ runner.os }}-php-8.5-coverage-${{ hashFiles('composer.json') }}
+          key: ${{ runner.os }}-php-${{ env.PHP_VERSION }}-coverage-${{ hashFiles('composer.json') }}
           restore-keys: |
-            ${{ runner.os }}-php-8.5-coverage-
+            ${{ runner.os }}-php-${{ env.PHP_VERSION }}-coverage-
 
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress
