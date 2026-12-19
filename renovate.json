@@ -6,5 +6,12 @@
   ],
   "lockFileMaintenance": {
     "enabled": true
-  }
+  },
+  "packageRules": [
+    {
+      "description": "mago is published on Packagist before its binaries are uploaded to the GitHub release, so the vendor/bin/mago wrapper fails with HTTP 404 if CI runs too early",
+      "matchPackageNames": ["carthage-software/mago"],
+      "minimumReleaseAge": "1 hour"
+    }
+  ]
 }
